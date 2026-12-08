@@ -36,15 +36,15 @@ runs:
         ADD1: ${{ inputs.addition-input-1 }}
         ADD2: ${{ inputs.addition-input-2 }}
       run: |
-        OUTPUT_VALUE=$(sh scripts/addition.sh $ADD1 $ADD2)
-        echo "outputAdditionValue=$OUTPUT_VALUE" >> $GITHUB_OUTPUT
+        OUTPUT_VALUE=$(bash "$GITHUB_ACTION_PATH/scripts/addition.sh" "$ADD1" "$ADD2")
+        echo "outputAdditionValue=$OUTPUT_VALUE" >> "$GITHUB_OUTPUT"
       shell: bash
 
     - name: run hello-world
       id: hello-world
       run: |
-        OUTPUT_VALUE=$(sh scripts/hello-world.sh)
-        echo "outputHelloWorldValue=$OUTPUT_VALUE" >> $GITHUB_OUTPUT
+        OUTPUT_VALUE=$(bash "$GITHUB_ACTION_PATH/scripts/hello-world.sh")
+        echo "outputHelloWorldValue=$OUTPUT_VALUE" >> "$GITHUB_OUTPUT"
       shell: bash
 
     - name: run palindrome
@@ -52,6 +52,7 @@ runs:
       env:
         PAL: ${{ inputs.palindrome-input }}
       run: |
-        OUTPUT_VALUE=$(sh scripts/palindrome.sh $PAL)
-        echo "outputPalindromeValue=$OUTPUT_VALUE" >> $GITHUB_OUTPUT
+        OUTPUT_VALUE=$(sh "$GITHUB_ACTION_PATH/scripts/palindrome.sh" "$PAL")
+        delimiter=$(node -p 'require("node:crypto").randomUUID()')
+        printf 'outputPalindromeValue<<%s\n%s\n%s\n' "$delimiter" "$OUTPUT_VALUE" "$delimiter" >> "$GITHUB_OUTPUT"
       shell: bash

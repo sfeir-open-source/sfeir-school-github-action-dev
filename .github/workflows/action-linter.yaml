@@ -1,10 +1,22 @@
 name: GitHub Actions Linter
 on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
 jobs:
   lint-a-action:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Build the JavaScript entrypoint checked by actionlint
+        run: |
+          npm install --ignore-scripts
+          npm run prepare
+        working-directory: .github/actions/operations
 
       - id: setup-actionlint
         name: setup-actionlint
@@ -26,7 +38,7 @@ jobs:
 
       - name: Get report
         id: get-report
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
           result-encoding: string
           script: |
@@ -36,17 +48,20 @@ jobs:
 
       - name: Format comment message
         id: format-comment
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        env:
+          REPORT: ${{ steps.get-report.outputs.result }}
         with:
-          github-token: $GITHUB_TOKEN
           result-encoding: string
           script: |
-            const output = `${{ steps.get-report.outputs.result }}`
-            return output != `` ? `#### Lint 📖\n` + output : ``
+            const output = process.env.REPORT;
+            return output != `` ? `#### Lint\n` + output : ``
 
 
       - name: Find Comment
-        uses: peter-evans/find-comment@v2
+        # Fork PR tokens are read-only; linting still runs, without comments.
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
         id: fc
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -54,8 +69,8 @@ jobs:
           body-includes: Lint
 
       - name: Create comment
-        if: steps.fc.outputs.comment-id == '' && steps.get-report.outputs.result != ''
-        uses: peter-evans/create-or-update-comment@v2
+        if: github.event.pull_request.head.repo.full_name == github.repository && steps.fc.outputs.comment-id == '' && steps.get-report.outputs.result != ''
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           issue-number: ${{ github.event.pull_request.number }}
           body: |
@@ -63,7 +78,7 @@ jobs:
 
       - name: Update comment
         if: steps.fc.outputs.comment-id != '' && steps.get-report.outputs.result != ''
-        uses: peter-evans/create-or-update-comment@v2
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}
           body: |
@@ -72,7 +87,12 @@ jobs:
 
       - name: Delete comment
         if: steps.fc.outputs.comment-id != '' && steps.get-report.outputs.result == ''
-        uses: detomarco/delete-comment@50bbf61036086be7b7294e71e1177ec0d4d840ab
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        env:
+          COMMENT_ID: ${{ steps.fc.outputs.comment-id }}
         with:
-          comment-id: ${{ steps.fc.outputs.comment-id }}
-
+          script: |
+            await github.rest.issues.deleteComment({
+              ...context.repo,
+              comment_id: Number(process.env.COMMENT_ID)
+            });

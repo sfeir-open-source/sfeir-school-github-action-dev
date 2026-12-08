@@ -4,7 +4,7 @@ runs:
   using: 'composite'
   steps:
     # the summary can be fill using the actions toolkit
-    - uses: actions/github-script@v8
+    - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
       with:
         script: |
           await core.summary
@@ -16,7 +16,5 @@ runs:
         echo "## Summary from composite action using echo" >> $GITHUB_STEP_SUMMARY
       shell: bash
 
-    # Composite action is call from one step, and contains multiple steps.
-    # Due to limitation, you will not see the '## Summary from composite action using github script' part,
-    # The composite steps override previous defined summary.
-    # This will not impacted the other steps of a job from the caller workflow
+    # Each embedded step contributes its own summary; neither replaces the other.
+    # Within one step, use >> (or toolkit write without overwrite) to append.

@@ -130,7 +130,7 @@ Notes:
 ```js [13|2-9|10-12|14-20]
 test('make sure it returns something', async () => {
   const core = {
-    getInput: jest.fn().mockResolvedValue(parseInt(43)),
+    getInput: jest.fn().mockReturnValue('42'),
     debug: jest.fn(),
     info: jest.fn(),
     warning: jest.fn(),
@@ -157,4 +157,6 @@ test('make sure it returns something', async () => {
 Notes:
 
 
-`spyOn` and `mockOn` also exists to help you with your tests
+`jest.spyOn` and `jest.mock` also exist to help you with your tests.
+
+Check values and arguments as well as call counts: `core.getInput` is synchronous and returns a string. The executable test also checks the subtraction and multiplication outputs to detect a mock returning promises by mistake.

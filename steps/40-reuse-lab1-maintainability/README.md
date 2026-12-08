@@ -12,7 +12,7 @@ Use **reusable workflow** and **action** to improve **maintainability** of a wor
 
 Create a repository with the content of this folder.
 
-`workflow.yaml` will run and validate the markdown of the documentation sections sequentially.
+`workflow.yml` will run and validate the markdown of the documentation sections sequentially.
 
 ![setup result](../assets/images/reuse-lab1-setup-result.png)
 
@@ -54,11 +54,11 @@ This way, any team can check markdown file and act on it in theirs own way.
 
 ## Finish
 
-- `workflow.yaml` will run and validate the markdown of the documentation sections in parallel.
+- `workflow.yml` will run and validate the markdown of the documentation sections in parallel.
 
   ![finish result](../assets/images/reuse-lab1-finish-result.png)
 
 - `reusable-workflow.yaml` will be reusable by other teams with the same process.
 - `markdown-linter` action will be usable by other teams with a different process.
 
-Use the `workflow.yaml`, the `reusable-workflow.yaml`, and the `action.yaml` from the [solution](https://github.com/sfeir-open-source/sfeir-school-github-action-dev/tree/main/steps/40-reuse-lab1-maintainability-solution) to compare it with your solution.
+Use the `workflow.yml`, the `reusable-workflow.yaml`, and the `action.yaml` from the [solution](https://github.com/sfeir-open-source/sfeir-school-github-action-dev/tree/main/steps/40-reuse-lab1-maintainability-solution) to compare it with your solution.

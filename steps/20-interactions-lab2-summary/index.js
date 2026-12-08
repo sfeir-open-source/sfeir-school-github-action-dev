@@ -5,7 +5,7 @@ const fs = require('fs');
 
 async function run() {
   try {
-    const patterns = ['**/package.json', '!node_modules/**/package.json'];
+    const patterns = ['**/package.json', '!**/node_modules/**'];
     const globber = await glob.create(patterns.join('\n'));
     const files = await globber.glob();
     files.forEach(file => {

@@ -12,14 +12,16 @@ runs:
       run: echo "Some step stuff"
       shell: bash
     - run: |
-        echo "${{ github.sha }}"
-        echo "${{ env.ANYTHING }}"
-        echo "${{ job.container }}"
-        echo "${{ steps.some-step.conclusion }}"
-        echo "${{ runner.os }}"
-        echo "${{ strategy.fail-fast }}"
-        echo "${{ matrix.value }}"
-        echo "${{ inputs.value }}"
+        printf '%s\n' "$SHA" "$ANYTHING" "$CONTAINER" "$CONCLUSION" "$OS" "$FAIL_FAST" "$MATRIX_VALUE" "$INPUT_VALUE"
+      env:
+        SHA: ${{ github.sha }}
+        ANYTHING: ${{ env.ANYTHING }}
+        CONTAINER: ${{ toJSON(job.container) }}
+        CONCLUSION: ${{ steps.some-step.conclusion }}
+        OS: ${{ runner.os }}
+        FAIL_FAST: ${{ strategy.fail-fast }}
+        MATRIX_VALUE: ${{ matrix.value }}
+        INPUT_VALUE: ${{ inputs.value }}
       shell: bash
       # Inaccessible contexts
       #   - jobs

@@ -2,7 +2,9 @@ name: Test the Lab 1 of Reuse
 on: pull_request
 jobs:
   check-section1:
-    permissions: write-all
+    permissions:
+      contents: read
+      pull-requests: write
     strategy:
       matrix:
         dir:

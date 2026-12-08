@@ -4,11 +4,11 @@ jobs:
   test-testing-lab1:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           submodules: recursive
 
       - name: bats test
         run: |
-          ${GITHUB_WORKSPACE}/tests/bats/bin/bats ${GITHUB_WORKSPACE}/tests/lab-tests.bats
+          "${GITHUB_WORKSPACE}/tests/bats/bin/bats" "${GITHUB_WORKSPACE}/tests/lab-tests.bats"
         shell: bash

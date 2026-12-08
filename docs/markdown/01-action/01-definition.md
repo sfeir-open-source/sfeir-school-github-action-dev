@@ -30,11 +30,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7.0.1
       - name: Setup node
         uses: actions/setup-node@v6
         with:
-          node-version: 20.x
+          node-version: '24.22.3'
           cache: npm
       - name: Install
         run: npm ci
@@ -65,6 +65,7 @@ jobs:
 
 Notes:
 
+This excerpt illustrates action usage, not a workflow to copy into this training repository: its scripts belong to the source project. The external `trilom/file-changes-action` dependency is retained as an example, not maintained here.
 
 ##==##
 

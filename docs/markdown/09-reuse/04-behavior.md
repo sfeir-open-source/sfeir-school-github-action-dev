@@ -12,7 +12,7 @@ Notes:
 
 # or Reusable Workflow
 
-Act **as sub-step** in the caller workflow.
+Called **at job level** in the caller workflow; can contain multiple jobs.
 
 ![](./assets/images/reuse-jobs.png)
 

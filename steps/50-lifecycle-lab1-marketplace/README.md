@@ -12,7 +12,7 @@ Create a new repository and **release it**, then **publish it** to the marketpla
 
 Create a repository with the content of this folder.
 
-`release-workflow.yaml` will run but do **NOT** generate a release.
+`release-workflow.yml` will run but do **NOT** generate a release.
 
 ![setup result](../assets/images/lifecycle-lab1-setup-result.png)
 
@@ -25,7 +25,7 @@ Create a repository with the content of this folder.
 
 ## Publish it
 
-- Add required syntax to the `action.yaml` file to publish on the Marketplace
+- Complete the `action.yaml` metadata for its Marketplace listing
 - Edit latest release to publish it
   - Fix any marketplace publication errors
   - Choose one or two categories as you want (not relevant to this lab)
@@ -51,8 +51,8 @@ Create a new workflow `testing-workflow.yaml` to test your action from an user p
 
 ## Finish
 
-`release-workflow.yaml` will run and generate a new release based on the commit history.
+`release-workflow.yml` will run and generate a new release based on the commit history.
 
 ![finish result](../assets/images/lifecycle-lab1-finish-result.png)
 
-Use the `release-workflow.yaml`, the `.releaserc`, and the `action.yaml` from the [solution](https://github.com/sfeir-open-source/sfeir-school-github-action-dev/tree/main/steps/50-lifecycle-lab1-marketplace-solution) to compare it with your solution.
+Use the `release-workflow.yml`, the `.releaserc`, and the `action.yaml` from the [solution](https://github.com/sfeir-open-source/sfeir-school-github-action-dev/tree/main/steps/50-lifecycle-lab1-marketplace-solution) to compare it with your solution.

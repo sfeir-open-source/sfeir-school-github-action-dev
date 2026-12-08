@@ -9,7 +9,7 @@ const os = require('os');
 
 test('make sure it returns something', async () => {
   const core = {
-    getInput: jest.fn().mockResolvedValue(parseInt(42)),
+    getInput: jest.fn().mockReturnValue('42'),
     debug: jest.fn(),
     info: jest.fn(),
     warning: jest.fn(),
@@ -27,6 +27,9 @@ test('make sure it returns something', async () => {
   expect(core.setOutput).toHaveBeenCalledTimes(3);
   expect(core.setFailed).toHaveBeenCalledTimes(0);
   expect(math.add).toHaveBeenCalledTimes(1);
+  expect(math.add).toHaveBeenCalledWith('42', '42');
+  expect(core.setOutput).toHaveBeenCalledWith('subtraction', 0);
+  expect(core.setOutput).toHaveBeenCalledWith('multiplication', 1764);
 });
 
 describe("simple test", () => {

@@ -1,6 +1,8 @@
 name: Run Actions / Interactions section
 on:
   push:
+permissions:
+  contents: read
 jobs:
   contexts-access-from-action:
     strategy:
@@ -10,7 +12,7 @@ jobs:
       fail-fast: true
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/contexts-access
         with:
           value: ${{ matrix.value }}
@@ -23,7 +25,7 @@ jobs:
         shell: bash
 
       # An action can contribute to its own step summary
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/summary-composite
 
   message-commands:
@@ -38,7 +40,8 @@ jobs:
   message-file-commands:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
-          echo "::notice file=LICENCE,line=1,endLine=2,title=Notice Title::a notice message"
-          echo "::warning file=LICENCE,line=1,endLine=2,title=Warning Title::a warning message"
-          echo "::error file=LICENCE,line=1,endLine=2,title=Error Title::an error message"
+          echo "::notice file=LICENSE,line=1,endLine=2,title=Notice Title::a notice message"
+          echo "::warning file=LICENSE,line=1,endLine=2,title=Warning Title::a warning message"
+          echo "::error file=LICENSE,line=1,endLine=2,title=Error Title::an error message"

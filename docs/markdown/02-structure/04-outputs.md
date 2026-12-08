@@ -13,7 +13,7 @@ outputs:
   someOutput:
     description: "Some Output"
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/main.js'
 ```
 

@@ -40,7 +40,7 @@ jobs:
   test-suite:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
 
       # Test X
       - name: Test name
@@ -110,7 +110,7 @@ jobs:
         os: [macos-latest, ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
 
       # Test X
       ...
@@ -121,4 +121,4 @@ jobs:
 
 Notes:
 
-Windows and MacOS cost more than Linux. If Open-source, it's free.
+Standard GitHub-hosted runners are free for public repositories. Larger runners and other billable resources are not covered by that rule; private repositories use their plan's included usage and pricing. Check the linked billing documentation rather than assuming every open-source workload is free.

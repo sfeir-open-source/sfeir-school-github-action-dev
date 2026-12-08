@@ -1,10 +1,16 @@
 name: Operations testing
 on: push
+permissions:
+  contents: read
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
       - run: |
           npm install
           npm test
@@ -14,7 +20,11 @@ jobs:
   test-as-action:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
       - run: |
           npm install
           npm run prepare
@@ -27,13 +37,19 @@ jobs:
           input2: 9
 
       - name: Validate // Test addition
+        env:
+          RESULT: ${{ steps.test.outputs.addition }}
         run: |
-          [[ "${{ steps.test.outputs.addition }}" -eq 14 ]]
+          [[ "$RESULT" == "14" ]]
 
       - name: Validate // Test subtraction
+        env:
+          RESULT: ${{ steps.test.outputs.subtraction }}
         run: |
-          [[ "${{ steps.test.outputs.subtraction }}" -eq -4 ]]
+          [[ "$RESULT" == "-4" ]]
 
       - name: Validate // Test multiplication
+        env:
+          RESULT: ${{ steps.test.outputs.multiplication }}
         run: |
-          [[ "${{ steps.test.outputs.multiplication }}" -eq 45 ]]
+          [[ "$RESULT" == "45" ]]

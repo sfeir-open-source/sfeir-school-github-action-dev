@@ -86,8 +86,8 @@ jobs:
         with:
           action_input1: ${{ inputs.workflow_input }}
           action_input2: ${{ secrets.workflow_secret }}
-          env:
-            ACTION_ENV: ${{ inputs.workflow_env }}
+        env:
+          ACTION_ENV: ${{ inputs.workflow_env }}
 ```
 
 Notes:

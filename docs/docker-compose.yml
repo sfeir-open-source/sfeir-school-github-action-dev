@@ -1,8 +1,8 @@
 version: "3"
 services:
   npx:
-    image: node:16.18
-    command: npx serve
+    image: node:24.22.3-bookworm-slim
+    command: npx --yes serve@14.2.5 --listen 5000
     volumes:
     - .:/sources
     working_dir: /sources

@@ -10,17 +10,17 @@ Test an **Action** using a GitHub Action **workflow**.
 
 Create a repository with the content of this folder.
 
-`testing-workflow.yaml` will run and do **nothing** (yet).
+`testing-workflow.yaml` will run the action without validating its outputs (yet).
 
 ![setup result](../assets/images/testing-lab2-setup-result.png)
 
 ## Steps
 
 - Create a repository
-- Add the file `release-workflow.yml` which will serve you to run the lab
-- update `testing-workflow.yml` to test that our action output the following value : 
+- Use the supplied `testing-workflow.yaml` to run the lab
+- update `testing-workflow.yaml` to test that our action produces the following results :
   - `4 + 5` equals 9 
-  - `ab` + `cd` equals 0
+  - `ab` + `bc` fails
   - the hello-world script return `Hello World!`
   - `kayak` is a palindrome 
   - `foo` is not a palindrome 

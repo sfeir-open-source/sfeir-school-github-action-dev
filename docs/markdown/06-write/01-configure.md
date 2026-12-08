@@ -7,7 +7,7 @@
 In shell
 
 ```bash
-echo '{environment_variable_name}={value}' >> $GITHUB_ENV
+echo '{environment_variable_name}={value}' >> "$GITHUB_ENV"
 ```
 
 In JavaScript
@@ -30,9 +30,9 @@ Notes:
 In shell
 
 ```bash
-echo '{environment_variable_name}<<EOF' >> $GITHUB_ENV
-your-command-that-generate-multiline-output >> $GITHUB_ENV
-echo '<<EOF' >> $GITHUB_ENV
+echo '{environment_variable_name}<<EOF' >> "$GITHUB_ENV"
+your-command-that-generate-multiline-output >> "$GITHUB_ENV"
+echo 'EOF' >> "$GITHUB_ENV"
 ```
 
 In JavaScript
@@ -43,6 +43,8 @@ core.exportVariable('{environment_variable_name}', var_with_multiline_content);
 ```
 
 Notes:
+
+The delimiter must not occur on a line by itself in the value. For arbitrary data, generate a unique delimiter or let the toolkit serialize the value. Environment-file changes are available to subsequent steps, not retroactively to the writing step.
 
 ##==##
 
@@ -55,7 +57,7 @@ Notes:
 In shell
 
 ```bash
-echo "{path}" >> $GITHUB_PATH
+echo "{path}" >> "$GITHUB_PATH"
 ```
 
 In JavaScript
