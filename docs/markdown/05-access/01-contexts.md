@@ -11,7 +11,7 @@ Your action will be run inside a workflow and having access to its contexts.
 - `runner.*`
 - `strategy.*` and `matrix.*` (Only if a matrix strategy is used in the caller job)
 - `steps.*` (Only for `composite` actions)
-- Secrets passed explicitly as action inputs or environment variables
+- `secrets.*` (in the calling workflow; pass secrets explicitly to the action)
 <!-- .element: class="list-fragment" -->
 
 [Contexts Reference](https://docs.github.com/en/actions/learn-github-actions/contexts)
