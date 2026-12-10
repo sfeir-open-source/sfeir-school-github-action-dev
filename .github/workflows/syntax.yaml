@@ -2,6 +2,8 @@ name: Run Actions / Syntax section
 on:
   push:
   workflow_call: # this trigger enable the workflow to be reusable from another workflow, see reuse.yaml file
+permissions:
+  contents: read
 jobs:
   runs-using-actions:
     runs-on: ubuntu-latest
@@ -15,9 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Run local action by checkout the source and uses it
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/runs-using-composite
 
-      # For node and docker action, the pre/post features will not run if the action is run locally, it's only print a warning
+      # Local Node and Docker actions skip pre with a warning; post runs during job cleanup.
       - uses: ./.github/actions/runs-using-node
       - uses: ./.github/actions/runs-using-docker

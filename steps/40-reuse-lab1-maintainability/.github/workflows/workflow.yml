@@ -1,40 +1,47 @@
 name: Test the Lab 1 of Reuse
 on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
 jobs:
   check-section1:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
 
       - name: Set directory
         env:
           DIR: docs/section1
         run: |
-          echo "DIRECTORY=${DIR}" >> $GITHUB_ENV
+          echo "DIRECTORY=${DIR}" >> "$GITHUB_ENV"
         shell: bash
 
       - name: Linter installation
         run: |
-          npm install -g markdownlint-cli
+          npm install -g markdownlint-cli@0.47.0
         shell: bash
 
       - name: Print markdownlint version
         run: |
-          echo $(markdownlint -V)
+          markdownlint -V
         shell: bash
 
       - name: Lint the section markdown
         continue-on-error: true
         run: |
-          markdownlint ${{ env.DIRECTORY }}/*.md -o tmp.txt
+          touch tmp.txt
+          markdownlint "$DIRECTORY"/*.md -o tmp.txt
         shell: bash
 
       - name: Format result
         id: format-result
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
-          github-token: $GITHUB_TOKEN
           result-encoding: string
           script: |
             const fs = require('fs').promises;
@@ -48,7 +55,8 @@ jobs:
             return output;
 
       - name: Find Comment
-        uses: peter-evans/find-comment@v3
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
         id: fc
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -56,8 +64,8 @@ jobs:
           body-includes: ${{ env.DIRECTORY }}
 
       - name: Create comment
-        if: steps.fc.outputs.comment-id == ''
-        uses: peter-evans/create-or-update-comment@v5
+        if: github.event.pull_request.head.repo.full_name == github.repository && steps.fc.outputs.comment-id == ''
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           issue-number: ${{ github.event.pull_request.number }}
           body: |
@@ -66,7 +74,7 @@ jobs:
 
       - name: Update comment
         if: steps.fc.outputs.comment-id != ''
-        uses: peter-evans/create-or-update-comment@v5
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}
           body: |
@@ -78,36 +86,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
 
       - name: Set directory
         env:
           DIR: docs/section2
         run: |
-          echo "DIRECTORY=${DIR}" >> $GITHUB_ENV
+          echo "DIRECTORY=${DIR}" >> "$GITHUB_ENV"
         shell: bash
 
       - name: Linter installation
         run: |
-          npm install -g markdownlint-cli
+          npm install -g markdownlint-cli@0.47.0
         shell: bash
 
       - name: Print markdownlint version
         run: |
-          echo $(markdownlint -V)
+          markdownlint -V
         shell: bash
 
       - name: Lint the section markdown
         continue-on-error: true
         run: |
-          markdownlint ${{ env.DIRECTORY }}/*.md -o tmp.txt
+          touch tmp.txt
+          markdownlint "$DIRECTORY"/*.md -o tmp.txt
         shell: bash
 
       - name: Format result
         id: format-result
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
-          github-token: $GITHUB_TOKEN
           result-encoding: string
           script: |
             const fs = require('fs').promises;
@@ -121,7 +133,8 @@ jobs:
             return output;
 
       - name: Find Comment
-        uses: peter-evans/find-comment@v3
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
         id: fc
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -129,8 +142,8 @@ jobs:
           body-includes: ${{ env.DIRECTORY }}
 
       - name: Create comment
-        if: steps.fc.outputs.comment-id == ''
-        uses: peter-evans/create-or-update-comment@v5
+        if: github.event.pull_request.head.repo.full_name == github.repository && steps.fc.outputs.comment-id == ''
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           issue-number: ${{ github.event.pull_request.number }}
           body: |
@@ -139,7 +152,7 @@ jobs:
 
       - name: Update comment
         if: steps.fc.outputs.comment-id != ''
-        uses: peter-evans/create-or-update-comment@v5
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}
           body: |
@@ -151,36 +164,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
 
       - name: Set directory
         env:
           DIR: docs/section3
         run: |
-          echo "DIRECTORY=${DIR}" >> $GITHUB_ENV
+          echo "DIRECTORY=${DIR}" >> "$GITHUB_ENV"
         shell: bash
 
       - name: Linter installation
         run: |
-          npm install -g markdownlint-cli
+          npm install -g markdownlint-cli@0.47.0
         shell: bash
 
       - name: Print markdownlint version
         run: |
-          echo $(markdownlint -V)
+          markdownlint -V
         shell: bash
 
       - name: Lint the section markdown
         continue-on-error: true
         run: |
-          markdownlint ${{ env.DIRECTORY }}/*.md -o tmp.txt
+          touch tmp.txt
+          markdownlint "$DIRECTORY"/*.md -o tmp.txt
         shell: bash
 
       - name: Format result
         id: format-result
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
-          github-token: $GITHUB_TOKEN
           result-encoding: string
           script: |
             const fs = require('fs').promises;
@@ -194,7 +211,8 @@ jobs:
             return output;
 
       - name: Find Comment
-        uses: peter-evans/find-comment@v3
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
         id: fc
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -202,8 +220,8 @@ jobs:
           body-includes: ${{ env.DIRECTORY }}
 
       - name: Create comment
-        if: steps.fc.outputs.comment-id == ''
-        uses: peter-evans/create-or-update-comment@v5
+        if: github.event.pull_request.head.repo.full_name == github.repository && steps.fc.outputs.comment-id == ''
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           issue-number: ${{ github.event.pull_request.number }}
           body: |
@@ -212,7 +230,7 @@ jobs:
 
       - name: Update comment
         if: steps.fc.outputs.comment-id != ''
-        uses: peter-evans/create-or-update-comment@v5
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}
           body: |
@@ -224,36 +242,40 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
 
       - name: Set directory
         env:
           DIR: docs/section4
         run: |
-          echo "DIRECTORY=${DIR}" >> $GITHUB_ENV
+          echo "DIRECTORY=${DIR}" >> "$GITHUB_ENV"
         shell: bash
 
       - name: Linter installation
         run: |
-          npm install -g markdownlint-cli
+          npm install -g markdownlint-cli@0.47.0
         shell: bash
 
       - name: Print markdownlint version
         run: |
-          echo $(markdownlint -V)
+          markdownlint -V
         shell: bash
 
       - name: Lint the section markdown
         continue-on-error: true
         run: |
-          markdownlint ${{ env.DIRECTORY }}/*.md -o tmp.txt
+          touch tmp.txt
+          markdownlint "$DIRECTORY"/*.md -o tmp.txt
         shell: bash
 
       - name: Format result
         id: format-result
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
         with:
-          github-token: $GITHUB_TOKEN
           result-encoding: string
           script: |
             const fs = require('fs').promises;
@@ -267,7 +289,8 @@ jobs:
             return output;
 
       - name: Find Comment
-        uses: peter-evans/find-comment@v3
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
         id: fc
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -275,8 +298,8 @@ jobs:
           body-includes: ${{ env.DIRECTORY }}
 
       - name: Create comment
-        if: steps.fc.outputs.comment-id == ''
-        uses: peter-evans/create-or-update-comment@v5
+        if: github.event.pull_request.head.repo.full_name == github.repository && steps.fc.outputs.comment-id == ''
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           issue-number: ${{ github.event.pull_request.number }}
           body: |
@@ -285,7 +308,7 @@ jobs:
 
       - name: Update comment
         if: steps.fc.outputs.comment-id != ''
-        uses: peter-evans/create-or-update-comment@v5
+        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}
           body: |

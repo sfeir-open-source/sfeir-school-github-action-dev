@@ -10,7 +10,7 @@ inputs:
     default: oo
 runs:
   using: "docker"
-  image: "docker://rancher/cowsay:latest"
+  image: "docker://rancher/cowsay@sha256:5dab61268bc18daf56febb5a856b618961cd806dbc49a22a636128ca26f0bd94"
   args:
     - -e
     - ${{ inputs.eyes }}

@@ -9,7 +9,7 @@ else
     exit 4
   fi
   if [ "$2" != "$(($2))" ]; then
-    echo "$1 is not a number"
+    echo "$2 is not a number"
     exit 5
   fi
   echo $(($1 + $2))

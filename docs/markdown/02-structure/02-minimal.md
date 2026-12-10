@@ -10,7 +10,7 @@
 name: Action name
 description: Short description of the action
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'main.js'
 ```
 
@@ -44,9 +44,10 @@ runs:
 
 **Dockerfile**
 
-```Dockefile
-FROM debian
+```dockerfile
+FROM debian:bookworm-slim
 ADD main.sh /usr/local/bin/main.sh
+ENTRYPOINT ["sh", "/usr/local/bin/main.sh"]
 ```
 
 **main.sh**

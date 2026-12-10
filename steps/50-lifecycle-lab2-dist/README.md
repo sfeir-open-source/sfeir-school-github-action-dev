@@ -12,7 +12,7 @@ Manage the **compiled files** on an JavaScript Action
 
 Create a repository with the content of this folder.
 
-`release-workflow.yaml` will run but will fail due to the content.
+`release-workflow.yml` will run but will fail due to the content.
 
 ![setup result](../assets/images/lifecycle-lab1-setup-result.png)
 
@@ -50,8 +50,8 @@ Create a new workflow `testing-workflow.yaml` to test your action from an user p
 
 ## Finish
 
-`release-workflow.yaml` will run and generate a new release with the compiled files.
+`release-workflow.yml` will run and generate a new release with the compiled files.
 
 ![finish result](../assets/images/lifecycle-lab2-finish-result.png)
 
-Use the `release-workflow.yaml` and the `.releaserc` from the [solution](https://github.com/sfeir-open-source/sfeir-school-github-action-dev/tree/main/steps/50-lifecycle-lab2-dist-solution) to compare it with your solution.
+Use the `release-workflow.yml` and the `.releaserc` from the [solution](https://github.com/sfeir-open-source/sfeir-school-github-action-dev/tree/main/steps/50-lifecycle-lab2-dist-solution) to compare it with your solution.

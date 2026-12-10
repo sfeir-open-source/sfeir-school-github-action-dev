@@ -4,7 +4,7 @@ jobs:
   test-testing-lab2:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Test 1
       - name: Test addition
@@ -15,7 +15,7 @@ jobs:
           addition-input-2: 5
       - name: Validate // Test addition
         run: |
-          [[ "${{ steps.addition.outputs.addition }}" -eq 9 ]]
+          [[ "${{ steps.addition.outputs.addition }}" == "9" ]]
 
       # Test 2
       - name: Test failed addition

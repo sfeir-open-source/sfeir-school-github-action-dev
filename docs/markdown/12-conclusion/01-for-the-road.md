@@ -18,7 +18,7 @@ Notes:
 
 ##==##
 
-# What's next
+# Features delivered since the original school
 
 - [Variables and Secrets](https://github.com/github/roadmap/issues/575)
 - [Visual Studio Code extension for linting](https://github.com/github/roadmap/issues/564)
@@ -26,3 +26,5 @@ Notes:
 - [Reusable workflows work with private repositories](https://github.com/github/roadmap/issues/51)
 
 Notes:
+
+These roadmap items closed in 2023; they are examples of delivered work, not future announcements. Current availability can depend on repository visibility and plan. Keep the historical remark about nested workflows on the previous slide.

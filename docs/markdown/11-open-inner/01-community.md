@@ -19,7 +19,7 @@ Notes:
 
 ##==##
 
-## Rule of 2 major versions maximum
+## Recommendation: 2 major versions maximum
 
 As you keep a maximum of 2 major versions up-to-date, you need to document it.
 
@@ -32,6 +32,6 @@ See [Security Policy](https://github.com/rlespinasse/github-slug-action/blob/v4.
 
 ⚠️ This kind of documentation is important since a branch reference can be used to run an Action.
 
-⚠️ Avoid classic branch naming `master` or `main`.
+For consumers, prefer a supported version or pinned SHA over a moving development branch such as `master` or `main`.
 
 Notes:

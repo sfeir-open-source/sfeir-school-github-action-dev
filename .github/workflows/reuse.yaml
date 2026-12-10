@@ -1,5 +1,7 @@
 name: Run Actions / Reuse section
 on: push
+permissions:
+  contents: read
 jobs:
   runs-code-workflow:
     uses: ./.github/workflows/syntax.yaml
@@ -11,7 +13,7 @@ jobs:
   runs-reusable-workflow-from-action:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - id: runs-reusable-workflow-from-action
         uses: ./.github/actions/runs-reusable-workflow
         continue-on-error: true

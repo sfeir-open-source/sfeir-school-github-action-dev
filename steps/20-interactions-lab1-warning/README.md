@@ -7,7 +7,7 @@
 - [@actions/glob](https://www.npmjs.com/package/@actions/glob) npm documentation
 - [@actions/core](https://www.npmjs.com/package/@actions/core) npm documentation
 - [Iterate over an array](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) in JavaScript
-- Test if a [file exists](https://nodejs.org/docs/latest-v16.x/api/fs.html#fsaccesspath-mode-callback) in Node.js
+- Test if a [file exists](https://nodejs.org/docs/latest-v24.x/api/fs.html#fsaccesspath-mode-callback) in Node.js
 
 ## Setup
 

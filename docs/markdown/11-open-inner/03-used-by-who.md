@@ -4,7 +4,7 @@
 
 You are curious by nature, and when to know if anybody already use your Action.
 
-For that GitHub expose all the repositories which use your action.
+For that GitHub exposes visible dependent repositories; this is not an exhaustive usage inventory.
 
 > **Insights** > **Dependency graph** > **Dependents**
 

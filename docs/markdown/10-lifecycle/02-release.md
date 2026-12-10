@@ -3,7 +3,7 @@
 # Release of an action
 
 Once your action is created, we recommand you to **start a release cycle** to better manage new features or bugfixes.
-Without it, the use of your action will only be throught branches.
+Without it, your action can still be used through branches or commit SHAs, but has no release history.
 
 ## Release cycle practices
 
@@ -50,15 +50,18 @@ Notes:
 
 **release-workflow.yaml**
 
-```yaml [3-10]
+```yaml [5-13]
 - name: Checkout sources
-  uses: actions/checkout@v5
-- name: Semantic Release
-  uses: cycjimmy/semantic-release-action@v5
+  uses: actions/checkout@v7.0.1
   with:
+    fetch-depth: 0
+- name: Semantic Release
+  uses: cycjimmy/semantic-release-action@v8.1.4
+  with:
+    semantic_version: 25.0.9
     extra_plugins: |
-      @semantic-release/changelog
-      @semantic-release/git
+      @semantic-release/changelog@6.0.3
+      @semantic-release/git@10.0.1
   env:
     GITHUB_TOKEN: ${{ github.token }}
 ```
@@ -68,6 +71,9 @@ A wrapper around that : [rlespinasse/release-that](https://github.com/rlespinass
 
 Notes:
 
+The release job needs `contents: write` for tags/releases/commits and `issues: write`, `pull-requests: write` for semantic-release's issue/PR notifications. Do not grant `write-all`. The caller must allow these permissions too. Branch protections still apply; do not broaden credentials just to bypass them.
+
+Pin semantic-release independently of the wrapper action: 25.0.9 supports Node 24.22.3, whereas semantic-release 26 requires Node >=26.13. The chosen plugin versions keep this example compatible. See the [25.0.9](https://github.com/semantic-release/semantic-release/releases/tag/v25.0.9) and [26.0.2](https://github.com/semantic-release/semantic-release/releases/tag/v26.0.2) releases (2026-08-05 and 2026-12-07).
 
 ##==##
 
@@ -103,18 +109,23 @@ Notes:
 
 **release-workflow.yaml**
 
-```yaml [2-3|8]
-- uses: actions/checkout@v5
+```yaml [4-5|11]
+- uses: actions/checkout@v7.0.1
+  with:
+    fetch-depth: 0
 - run: npm install
 - run: npm run prepare
-- uses: cycjimmy/semantic-release-action@v5
+- uses: cycjimmy/semantic-release-action@v8.1.4
   with:
+    semantic_version: 25.0.9
     extra_plugins: |
-      @semantic-release/changelog
-      @semantic-release/exec
-      @semantic-release/git
+      @semantic-release/changelog@6.0.3
+      @semantic-release/exec@7.1.0
+      @semantic-release/git@10.0.1
   env:
     GITHUB_TOKEN: ${{ github.token }}
 ```
 
 Notes:
+
+The build commands need their own Node setup; the executable solution uses `setup-node` with 24.22.3. The action runtime from `runs.using` is separate. Publish the generated JavaScript with all runtime dependencies bundled (also for TypeScript sources), and point `runs.main` at that file. Consumers do not run `npm install` in a downloaded action automatically. `npm install` is retained in the missing-lockfile labs; use `npm ci` where a matching lockfile is already provided.
