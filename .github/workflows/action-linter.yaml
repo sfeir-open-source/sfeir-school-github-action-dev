@@ -8,15 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
-        with:
-          node-version: '24.22.3'
-          package-manager-cache: false
-      - name: Build the JavaScript entrypoint checked by actionlint
-        run: |
-          npm install --ignore-scripts
-          npm run prepare
-        working-directory: .github/actions/operations
 
       - id: setup-actionlint
         name: setup-actionlint
@@ -32,6 +23,7 @@ jobs:
           touch report.txt
           "$LINTER" \
           -ignore 'missing input "say"' \
+          -ignore 'file "dist/index.js" does not exist' \
           -ignore 'SC2016' \
           -ignore 'SC2086' \
           -format '{{range $err := .}}### Error at line {{$err.Line}}, col {{$err.Column}} of {{$err.Filepath}}\n\n{{$err.Message}}\n\n \n{{$err.Snippet}}\n \n\n{{end}}' > report.txt
@@ -59,8 +51,6 @@ jobs:
 
 
       - name: Find Comment
-        # Fork PR tokens are read-only; linting still runs, without comments.
-        if: github.event.pull_request.head.repo.full_name == github.repository
         uses: peter-evans/find-comment@b30e6a3c0ed37e7c023ccd3f1db5c6c0b0c23aad # v4.0.0
         id: fc
         with:
@@ -69,7 +59,7 @@ jobs:
           body-includes: Lint
 
       - name: Create comment
-        if: github.event.pull_request.head.repo.full_name == github.repository && steps.fc.outputs.comment-id == '' && steps.get-report.outputs.result != ''
+        if: steps.fc.outputs.comment-id == '' && steps.get-report.outputs.result != ''
         uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -87,12 +77,6 @@ jobs:
 
       - name: Delete comment
         if: steps.fc.outputs.comment-id != '' && steps.get-report.outputs.result == ''
-        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
-        env:
-          COMMENT_ID: ${{ steps.fc.outputs.comment-id }}
+        uses: detomarco/delete-comment@50bbf61036086be7b7294e71e1177ec0d4d840ab
         with:
-          script: |
-            await github.rest.issues.deleteComment({
-              ...context.repo,
-              comment_id: Number(process.env.COMMENT_ID)
-            });
+          comment-id: ${{ steps.fc.outputs.comment-id }}

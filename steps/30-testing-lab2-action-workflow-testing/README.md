@@ -20,7 +20,7 @@ Create a repository with the content of this folder.
 - Use the supplied `testing-workflow.yaml` to run the lab
 - update `testing-workflow.yaml` to test that our action produces the following results :
   - `4 + 5` equals 9 
-  - `ab` + `bc` fails
+  - `ab` + `cd` equals 0
   - the hello-world script return `Hello World!`
   - `kayak` is a palindrome 
   - `foo` is not a palindrome 

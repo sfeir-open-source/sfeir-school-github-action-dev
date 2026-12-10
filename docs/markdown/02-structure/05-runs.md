@@ -120,3 +120,5 @@ Notes:
 | Composite        | the pre/post-like step will be executed during the action execution, not before or after any other actions. |
 
 Notes:
+
+Sources checked on 2026-12-10: the [metadata reference for `runs.pre`](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax#runspre) explicitly excludes local actions; [`runs.post`](https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax#runspost) describes job-end cleanup without that exclusion. In the [runner implementation, commit 3a80a78 (2026-01-30), lines 104-136](https://github.com/actions/runner/blob/3a80a78cae14dd3e2603ab728ac85674ec80d086/src/Runner.Worker/ActionRunner.cs#L104-L136), only pre execution checks whether the action is local. Post cleanup is registered whenever `HasPost` is true, for both JavaScript and Docker handlers. This is documentation/source verification, not a hosted-runner test.

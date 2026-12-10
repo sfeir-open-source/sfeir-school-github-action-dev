@@ -12,10 +12,7 @@ runs:
   using: "composite"
   steps:
     - run: |
-        delimiter=$(node -p 'require("node:crypto").randomUUID()')
-        printf 'OUTPUT_VALUE<<%s\noutput-%s\n%s\n' "$delimiter" "$VALUE" "$delimiter" >> "$GITHUB_ENV"
-      env:
-        VALUE: ${{ inputs.value }}
+        echo "OUTPUT_VALUE=output-${{ inputs.value }}" >> $GITHUB_ENV
       shell: bash
       if: ${{ inputs.value != '' }}
 
@@ -27,6 +24,5 @@ runs:
 
     - id: final-output-value
       run: |
-        delimiter=$(node -p 'require("node:crypto").randomUUID()')
-        printf 'outputValue<<%s\n%s\n%s\n' "$delimiter" "$OUTPUT_VALUE" "$delimiter" >> "$GITHUB_OUTPUT"
+        echo "outputValue=${{ env.OUTPUT_VALUE }}" >> $GITHUB_OUTPUT
       shell: bash
